@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black & White Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <style>
+        .hero-bg {
+            background-color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        .stroke-animation {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #000;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.5rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: #000;
+        }
+        .portfolio-item img {
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+        .portfolio-item:hover img {
+            filter: grayscale(0%);
+        }
+        .service-card:hover .service-icon {
+            transform: rotateY(180deg);
+        }
+        .service-icon {
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+        }
+        .testimonial-slider {
+            scroll-snap-type: x mandatory;
+        }
+        .testimonial-slide {
+            scroll-snap-align: start;
+        }
+        .underline-animation {
+            position: relative;
+        }
+        .underline-animation:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .underline-animation:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0" id="vanta-bg"></div>
+        <div class="container mx-auto px-6 z-10 text-center" data-aos="fade-up">
+            <svg width="120" height="120" viewBox="0 0 120 120" class="mx-auto mb-8">
+                <path d="M60,10 L110,60 L60,110 L10,60 Z" fill="none" stroke="#fff" stroke-width="2" class="stroke-animation"/>
+            </svg>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Designer Gráfico & Engenheiro de IA</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Transformo ideias em soluções criativas, inteligentes e funcionais.</p>
+            <a href="#about" class="inline-block px-8 py-3 border border-white hover:bg-white hover:text-black transition duration-300 underline-animation">Explorar Portfólio</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16" data-aos="fade-up">Sobre Mim</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/3" data-aos="fade-right">
+                    <div class="relative group">
+                        <img src="http://static.photos/black/640x360/42" alt="Profile" class="w-full rounded-lg">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-500"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3" data-aos="fade-left">
+                    <p class="text-lg mb-8">Mais de 20 anos de experiência em criação digital, unindo design e inteligência artificial.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="timeline-item" data-aos="fade-up">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-xl font-bold mb-2">Mestrado em Design Digital</h3>
+                            <p class="text-gray-600">Universidade XYZ • 2005-2007</p>
+                        </div>
+                        <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-xl font-bold mb-2">Especialização em IA</h3>
+                            <p class="text-gray-600">Instituto ABC • 2010-2012</p>
+                        </div>
+                        <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-xl font-bold mb-2">Diretor Criativo</h3>
+                            <p class="text-gray-600">Studio Black • 2015-Presente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16" data-aos="fade-up">Serviços</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card p-8 border border-gray-800 hover:border-white transition duration-300" data-aos="fade-up">
+                    <div class="service-icon w-16 h-16 mx-auto mb-6">
+                        <i data-feather="pen-tool" class="w-full h-full"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Design Gráfico & Branding</h3>
+                    <p class="text-gray-400 text-center">Identidade visual, logotipos, embalagens e sistemas de marca completos.</p>
+                </div>
+                <div class="service-card p-8 border border-gray-800 hover:border-white transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon w-16 h-16 mx-auto mb-6">
+                        <i data-feather="cpu" class="w-full h-full"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">IA & Automação</h3>
+                    <p class="text-gray-400 text-center">Soluções inteligentes para otimizar processos e criar experiências personalizadas.</p>
+                </div>
+                <div class="service-card p-8 border border-gray-800 hover:border-white transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon w-16 h-16 mx-auto mb-6">
+                        <i data-feather="monitor" class="w-full h-full"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">Conteúdo Digital</h3>
+                    <p class="text-gray-400 text-center">Criação estratégica de conteúdo para redes sociais, websites e campanhas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8" data-aos="fade-up">Portfólio</h2>
+            <div class="flex justify-center mb-12 space-x-4" data-aos="fade-up">
+                <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition duration-300">Todos</button>
+                <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition duration-300">Logos</button>
+                <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition duration-300">Embalagens</button>
+                <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition duration-300">IA</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="portfolio-item" data-aos="fade-up">
+                    <img src="http://static.photos/black/640x360/1" alt="Project 1" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">Branding - Black Coffee</h3>
+                </div>
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/black/640x360/2" alt="Project 2" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">AI Assistant - Nova</h3>
+                </div>
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/black/640x360/3" alt="Project 3" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">Packaging - Minimal</h3>
+                </div>
+                <div class="portfolio-item" data-aos="fade-up">
+                    <img src="http://static.photos/black/640x360/4" alt="Project 4" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">Social Media - XYZ</h3>
+                </div>
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/black/640x360/5" alt="Project 5" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">Web Design - ABC</h3>
+                </div>
+                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/black/640x360/6" alt="Project 6" class="w-full h-64 object-cover rounded-lg">
+                    <h3 class="text-xl font-bold mt-4">AI Dashboard</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16" data-aos="fade-up">Depoimentos</h2>
+            <div class="testimonial-slider flex overflow-x-auto pb-8 space-x-8" data-aos="fade-up">
+                <div class="testimonial-slide flex-shrink-0 w-4/5 md:w-1/2 lg:w-1/3 p-8 bg-gray-900 rounded-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="http://static.photos/people/200x200/1" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">João Silva</h4>
+                            <p class="text-gray-400 text-sm">CEO, XYZ Corp</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"Trabalho excepcional! O redesign da nossa marca trouxe um aumento de 40% no reconhecimento."</p>
+                </div>
+                <div class="testimonial-slide flex-shrink-0 w-4/5 md:w-1/2 lg:w-1/3 p-8 bg-gray-900 rounded-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="http://static.photos/people/200x200/2" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Maria Souza</h4>
+                            <p class="text-gray-400 text-sm">Diretora, ABC Inc</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"A solução de IA implementada revolucionou nosso atendimento ao cliente. Incrível!"</p>
+                </div>
+                <div class="testimonial-slide flex-shrink-0 w-4/5 md:w-1/2 lg:w-1/3 p-8 bg-gray-900 rounded-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="http://static.photos/people/200x200/3" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Carlos Oliveira</h4>
+                            <p class="text-gray-400 text-sm">Fundador, Startup X</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"Design minimalista e funcional que capturou perfeitamente nossa essência."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-16" data-aos="fade-up">Vamos Conversar</h2>
+            <form class="space-y-6" data-aos="fade-up">
+                <div>
+                    <label for="name" class="block mb-2 font-medium">Nome</label>
+                    <input type="text" id="name" class="w-full px-4 py-2 border border-black focus:outline-none focus:ring-1 focus:ring-black">
+                </div>
+                <div>
+                    <label for="email" class="block mb-2 font-medium">Email</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 border border-black focus:outline-none focus:ring-1 focus:ring-black">
+                </div>
+                <div>
+                    <label for="message" class="block mb-2 font-medium">Mensagem</label>
+                    <textarea id="message" rows="5" class="w-full px-4 py-2 border border-black focus:outline-none focus:ring-1 focus:ring-black"></textarea>
+                </div>
+                <button type="submit" class="w-full md:w-auto px-8 py-3 bg-black text-white hover:bg-gray-800 transition duration-300">Enviar Mensagem</button>
+            </form>
+            <div class="flex justify-center space-x-6 mt-12" data-aos="fade-up">
+                <a href="#" class="text-black hover:text-gray-600 transition duration-300"><i data-feather="linkedin"></i></a>
+                <a href="#" class="text-black hover:text-gray-600 transition duration-300"><i data-feather="instagram"></i></a>
+                <a href="#" class="text-black hover:text-gray-600 transition duration-300"><i data-feather="dribbble"></i></a>
+                <a href="#" class="text-black hover:text-gray-600 transition duration-300"><i data-feather="github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black text-white text-center">
+        <p>© 2023 Black & White Portfolio. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xffffff,
+            backgroundColor: 0x0,
+            size: 0.8
+        });
+
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        feather.replace();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Typewriter effect for testimonials
+        const testimonials = document.querySelectorAll('.testimonial-slide p');
+        testimonials.forEach(testimonial => {
+            const text = testimonial.textContent;
+            testimonial.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    testimonial.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, Math.random() * 50 + 30);
+                }
+            };
+            
+            // Trigger on scroll
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    typeWriter();
+                    observer.unobserve(testimonial);
+                }
+            });
+            
+            observer.observe(testimonial);
+        });
+    </script>
+</body>
+</html>
